@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark-900 text-gray-100 font-sans;
+    background: radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(236, 72, 153, 0.05) 0%, transparent 50%),
+                #0a0a12;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #10101e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #4f46e5;
+    border-radius: 3px;
+  }
+}
+
+/* ── Components ─────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Glass card */
+  .glass {
+    @apply bg-dark-700 border border-white/10 backdrop-blur-sm;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+
+  /* Glow button */
+  .btn-primary {
+    @apply relative overflow-hidden bg-gradient-to-r from-primary-600 to-primary-500
+           text-white font-semibold px-6 py-3 rounded-xl
+           transition-all duration-300 hover:scale-[1.03] hover:shadow-lg
+           focus:outline-none focus:ring-2 focus:ring-primary-400/50;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 30px rgba(99, 102, 241, 0.55);
+  }
+
+  .btn-secondary {
+    @apply bg-white/5 border border-white/15 text-white font-semibold px-6 py-3 rounded-xl
+           transition-all duration-300 hover:bg-white/10 hover:scale-[1.02]
+           focus:outline-none focus:ring-2 focus:ring-white/20;
+  }
+
+  .btn-accent {
+    @apply bg-gradient-to-r from-accent-600 to-accent-500 text-white font-semibold
+           px-6 py-3 rounded-xl transition-all duration-300 hover:scale-[1.03]
+           focus:outline-none focus:ring-2 focus:ring-accent-400/50;
+    box-shadow: 0 4px 20px rgba(236, 72, 153, 0.35);
+  }
+
+  /* Input */
+  .input-field {
+    @apply w-full bg-dark-600 border border-white/10 rounded-xl px-4 py-3 text-gray-100
+           placeholder-gray-500 transition-all duration-200 outline-none
+           focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20;
+  }
+
+  /* Badge */
+  .badge-verified {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold
+           bg-emerald-500/15 border border-emerald-500/30 text-emerald-400;
+  }
+
+  .badge-review {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold
+           bg-amber-500/15 border border-amber-500/30 text-amber-400;
+  }
+
+  /* Section heading */
+  .section-title {
+    @apply font-display text-2xl font-bold text-white mb-1;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent;
+  }
+
+  /* Step indicator */
+  .step-dot {
+    @apply w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold
+           transition-all duration-300;
+  }
+
+  .step-dot.active {
+    @apply bg-primary-600 text-white shadow-lg;
+    box-shadow: 0 0 0 4px rgba(99,102,241,0.25);
+  }
+
+  .step-dot.done {
+    @apply bg-emerald-600 text-white;
+  }
+
+  .step-dot.pending {
+    @apply bg-dark-600 border border-white/10 text-gray-500;
+  }
+}
